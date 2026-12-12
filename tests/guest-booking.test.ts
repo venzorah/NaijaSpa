@@ -58,6 +58,6 @@ describe("guest booking helpers", () => {
     });
     expect(() => guestOtpTarget({ phone: "08031234567", email: "ada@example.com" })).toThrow(/not both/);
     expect(() => guestOtpTarget({ phone: "123" })).toThrow(/valid Nigerian/);
-    expect(() => guestOtpTarget({ email: guestPlaceholderEmail("2348031234567") })).toThrow(/email used at guest checkout/);
+    expect(() => guestOtpTarget({ email: guestPlaceholderEmail("2348031234567") })).toThrow(/email used for your booking/);
   });
 });

@@ -174,11 +174,11 @@ export function welcomeEmail({ name, asVendor, asShop }: { name: string; asVendo
 
 export function guestBookingOtpEmail({ code }: { code: string }) {
   return {
-    subject: "Your NaijaSpa guest booking code",
+    subject: "Your NaijaSpa booking access code",
     html: brandedEmailHtml({
-      title: "Guest booking code",
-      preheader: "Enter this 6-digit code to open your guest bookings. It expires in 15 minutes.",
-      intro: "Use this code on NaijaSpa to view guest bookings and chat. Do not share it.",
+      title: "Booking access code",
+      preheader: "Enter this 6-digit code to open your NaijaSpa bookings. It expires in 15 minutes.",
+      intro: "Use this code on NaijaSpa to view your bookings and chat. Do not share it.",
       body: "The code expires in 15 minutes. If you did not ask for this, you can ignore the email — no bookings are shown until the code is entered.",
       code
     })
@@ -326,7 +326,7 @@ export async function sendGuestBookingOtpEmail({ to, code }: { to: string; code:
   await sendMail({
     to,
     ...mail,
-    text: `Your NaijaSpa guest booking code is ${code}. It expires in 15 minutes.`
+    text: `Your NaijaSpa booking access code is ${code}. It expires in 15 minutes.`
   });
 }
 

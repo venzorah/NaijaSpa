@@ -52,13 +52,23 @@ export async function findCustomerByPhone(phoneNormalized: string, rawPhone?: st
 }
 
 export async function findGuestByEmail(email: string) {
+  const user = await findCustomerByEmail(email);
+  if (!user || user.accountKind !== "guest") return null;
+  return user;
+}
+
+/**
+ * Finds an active customer for booking recovery without allowing vendor or
+ * administrator accounts to use this passwordless route.
+ */
+export async function findCustomerByEmail(email: string) {
   const normalized = normalizeGuestEmail(email);
   if (!normalized) return null;
   const user = await prisma.user.findUnique({
     where: { email: normalized },
     select: customerPhoneSelect
   });
-  if (!user || user.role !== ROLES.CUSTOMER || user.accountKind !== "guest" || user.status !== "active") {
+  if (!user || user.role !== ROLES.CUSTOMER || user.status !== "active") {
     return null;
   }
   return user;

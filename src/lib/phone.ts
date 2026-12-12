@@ -50,14 +50,14 @@ export function guestOtpTarget(input: { phone?: string; email?: string }) {
     throw Object.assign(new Error("Enter a valid Nigerian phone number."), { status: 400 });
   }
   if (rawEmail && !email && !phone) {
-    throw Object.assign(new Error("Enter the email used at guest checkout."), { status: 400 });
+    throw Object.assign(new Error("Enter the email used for your booking."), { status: 400 });
   }
   if (phone && email) {
     throw Object.assign(new Error("Use either phone or email, not both."), { status: 400 });
   }
   if (email) return { kind: "email" as const, email, dest: emailOtpDest(email) };
   if (phone) return { kind: "phone" as const, phone, dest: phone, rawPhone };
-  throw Object.assign(new Error("Enter a phone number or the email used at checkout."), { status: 400 });
+  throw Object.assign(new Error("Enter a phone number or the email used for your booking."), { status: 400 });
 }
 
 export function maskEmail(raw: string) {

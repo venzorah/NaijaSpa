@@ -60,7 +60,7 @@ export function GuestOtpRequestScreen({ resume }: { resume?: string }) {
     setError("");
     try {
       if (!normalizeGuestEmail(email)) {
-        throw new Error("Enter the email used at guest checkout.");
+        throw new Error("Enter the email used for your booking.");
       }
       const res = await fetch("/api/guest/otp/request", {
         method: "POST",
@@ -84,11 +84,11 @@ export function GuestOtpRequestScreen({ resume }: { resume?: string }) {
   return (
     <AuthScreen>
       <AuthHeading
-        title="Find guest bookings"
-        subtitle="Use the email from guest checkout. We send a 6-digit code. Bookings stay hidden until the code is verified."
+        title="Find bookings"
+        subtitle="Use the email from your booking or NaijaSpa account. We send a 6-digit code. Bookings stay hidden until it is verified."
       />
       <AuthHint icon={Mail}>
-        Guest checkout does not need an account. Verify this email to open paid bookings and chat.
+        Guest checkout does not need an account. Verify your booking email to open paid bookings and chat.
       </AuthHint>
       <form className="mt-6 space-y-4" onSubmit={(e) => void requestCode(e)}>
         <div>
@@ -258,7 +258,7 @@ export function GuestOtpVerifyScreen({
       setWait(RESEND_SECONDS);
       setMsg(
         viaEmail
-          ? "If this email has guest bookings, a new code was sent."
+          ? "If this email can access bookings, a new code was sent."
           : "If this number has guest bookings, a new code was sent."
       );
     } catch (err) {

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { jsonError, rateLimit, clientAddress } from "@/lib/http";
-import { findCustomerByPhone, findGuestByEmail } from "@/lib/guest-identity";
+import { findCustomerByEmail, findCustomerByPhone } from "@/lib/guest-identity";
 import { issuePhoneOtp } from "@/lib/guest-otp";
 import { deliverBookingOtp } from "@/lib/otp-delivery";
 import { guestOtpTarget } from "@/lib/phone";
@@ -25,7 +25,7 @@ export async function POST(req: Request) {
     const target = guestOtpTarget(body);
     if (target.kind === "email") {
       await rateLimit(`guest-otp-email:${target.email}`, 3, 10 * 60 * 1000);
-      const user = await findGuestByEmail(target.email);
+      const user = await findCustomerByEmail(target.email);
       if (user) {
         try {
           const issued = await issuePhoneOtp(target.dest, "guest_access");
@@ -37,7 +37,7 @@ export async function POST(req: Request) {
       return NextResponse.json({
         ok: true,
         via: "email",
-        message: "If this email has guest bookings, a verification code was sent."
+        message: "If this email can access bookings, a verification code was sent."
       });
     }
     await rateLimit(`guest-otp-phone:${target.phone}`, 3, 10 * 60 * 1000);

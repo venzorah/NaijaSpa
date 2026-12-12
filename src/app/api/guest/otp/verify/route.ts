@@ -3,7 +3,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { jsonError, rateLimit, clientAddress } from "@/lib/http";
 import { consumePhoneOtp } from "@/lib/guest-otp";
-import { findCustomerByPhone, findGuestByEmail, startGuestSession } from "@/lib/guest-identity";
+import { findCustomerByEmail, findCustomerByPhone, startGuestSession } from "@/lib/guest-identity";
 import { guestOtpTarget } from "@/lib/phone";
 
 export async function POST(req: Request) {
@@ -19,9 +19,9 @@ export async function POST(req: Request) {
     const target = guestOtpTarget(body);
     await consumePhoneOtp(target.dest, "guest_access", body.otp);
     if (target.kind === "email") {
-      const user = await findGuestByEmail(target.email);
+      const user = await findCustomerByEmail(target.email);
       if (!user) {
-        throw Object.assign(new Error("Invalid or expired code. If you already have an account, sign in."), { status: 400 });
+        throw Object.assign(new Error("Invalid or expired code."), { status: 400 });
       }
       await prisma.user.update({ where: { id: user.id }, data: { emailVerifiedAt: new Date() } });
       await startGuestSession(user);
